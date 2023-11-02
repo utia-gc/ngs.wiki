@@ -9,6 +9,10 @@ From there, we will describe the solution in as plain terms as possible so that 
 Where possible, we will also point to a place in the pipeline code where the solution is implemented; this way the user can compare their mental model of the solution with the way the solution is actually written.
 Finally, we will give direction as to how the user can make use of our solution to ensure their pipeline run works as intended.
 
+## Questions
+
+[How do I run a step of the pipeline with the command line arguments that I want to use?](Arguments-to-process.md)
+
 ## Problems with code and docs
 
 Since these docs are written and maintained by the pipeline developers, there will be many great questions from the users that need answers but which we haven't thought of asking.
