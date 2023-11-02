@@ -4,11 +4,10 @@ Welcome to the [utia-gc/ngs](https://github.com/utia-gc/ngs) documentation!
 
 These docs are mainly setup in a question and answer format, typically from the perspective of a user who has decided to run the pipeline and is asking themself a question starting with "How do I... ?"
 
-In order to properly answer these questions, we will take on each in turn and give it a little bit of background.
-In other words, we will state why this is a problem that we feel the need to address in our pipeline.
-From there, we will go on to describe the solution as well as possible in as plain terms as possible so that the user has a mental model of what the pipeline is actually doing.
+In order to properly answer these questions, we will take on each in turn and state why it is a problem that we felt the need to address in our pipeline.
+From there, we will describe the solution in as plain terms as possible so that the user has a mental model of what the pipeline is actually doing.
 Where possible, we will also point to a place in the pipeline code where the solution is implemented; this way the user can compare their mental model of the solution with the way the solution is actually written.
-Finally, we will give direction as to how the user can make use of our solution to ensure their pipeline run works the way they need it to.
+Finally, we will give direction as to how the user can make use of our solution to ensure their pipeline run works as intended.
 
 ## Problems with code and docs
 
