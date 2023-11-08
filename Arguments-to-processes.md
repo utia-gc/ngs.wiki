@@ -36,9 +36,8 @@ Here are the arguments that we had after each step of merging:
 
 The three levels of arguments are specified as [Groovy map objects][nextflow_groovy_maps_docs] in the special [`ext` process directive][ext_process_directive_docs] associated with a specific process name using Nextflow's [`withName` process selector][withName_process_selector_docs].
 This allows each process to have its own set of arguments that can easily be specified using a [Nextflow configuration file][nextflow_configuration_docs].
-You can see an example of how the default and dynamic arguments are specified in the pipeline's builtin [arguments configuration file][args_config].
 
-Recommended usage for different scenarios is outlined below.
+You can see an example of how the default and dynamic arguments are specified in the pipeline's builtin [arguments configuration file][args_config].
 
 ### How to specify arguments
 
@@ -79,32 +78,32 @@ process {
 ```
 
 As stated above, `utia-gc/ngs` solves this collection of arguments (and transforms the `Map` to a `String` for its use in the command) so that the arguments that are finally used in the command are: `'--ends paired --verbose 2 --stranded 0 --feature exon'`.
+
 Note (as explained further below) that because of the dynamic arguments, this is true for the case in which `metadata.readType == 'paired'`.
 If `metadata.readType == 'single'`, then the arguments would be solved as: `'--ends single --verbose 2 --stranded 0 --feature exon'`.
 This is the power of the dynamic arguments.
 
-There are several things to point out here:
+There are many things to point out here in this small example:
 
 * The arguments are specified for the process named `foo` by using the [`withName` process selector][withName_process_selector_docs] in the [process scope][process_scope_docs] in a Nextflow configuration file.
 * Default arguments are specified in a map of `String:String` using the special variable name `ext.argsDefault`.
 * Similarly, dynamic arguments are specifed in a map of `String:String` using the special variable name `ext.argsDynamic`.
 * Similarly, user arguments are specifed in a map of `String:String` using the special variable name `ext.argsUser`.
-* The user arguments should be set using the process scope of the user's config file. This is because user arguments, as the name suggests, should be specific to what the user wants for a specific run of the pipeline.
-  * No user arguments are builtin to the pipeline -- they simply default to an empty map.
 * The dynamic arguments map can use Groovy code to access objects *within the process scope* and set arguments dynamically.
-  * For a less jargon heavy explanation, when the `foo` process runs for a sample named 'bar', it uses the information associated with the run for that sample to determine arguments.
+  * For a less jargon heavy explanation, when the `foo` process runs for a sample, it uses the information associated with the run for that sample to determine arguments.
     * Example 1: Sample 'bar' has `metadata.readType == 'paired'`, then that part of its map will be `'--ends': 'paired'`.
     * Example 2: Sample 'buzz' has `metadata.stranded == false`, then that part of its map will be `'--stranded': '0'`.
       * This is an example of the [Groovy ternary operator][groovy_ternary_docs], which is essentially just a compact if/else branch.
   * This use of code and access of objects within the process scope is not specifc to `ext.argsDynamic` -- it can be done with any variable names within `ext`. However, we recommend reserving `ext.argsDynamic` for the use of this dynamic evaluation as a matter of convention so that it is easy to see where arguments that may be different for different samples are set.
 * Trailing commas -- a comma after the last element in a map -- are allowed in Groovy, and we encourage their use. They don't do anything special, but their use can help avoid errors as in the case that additional arguments are added later, the user does not have to remember to add a comma before adding more elements to the map.
+* By convention we recommend using full argument names instead of single letters when available. This drastically improves the readability of a project.
 
 ### Ideal usage -- Only change user args
 
 Ideally, the default and dynamic arguments for a process are acceptable and need not be changed.
 
 If the user does not desire to specify any additional arguments, then they do not need to take any action.
-If no user arguments are specified for a process, then the process is simply run with the default and dynamic arguments.
+If no user arguments are specified for a process, then the process is simply run with the default and dynamic arguments -- the user arguments default to an empty map which will not overwrite any default or dynamic arguments.
 
 [nextflow_groovy_maps_docs]: https://www.nextflow.io/docs/latest/script.html#maps
 [ext_process_directive_docs]: https://www.nextflow.io/docs/latest/process.html#ext
