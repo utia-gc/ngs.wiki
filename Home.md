@@ -1,3 +1,5 @@
+# utia-gc/ngs
+
 Welcome to the [utia-gc/ngs](https://github.com/utia-gc/ngs) documentation!
 
 ## Structure of the docs
