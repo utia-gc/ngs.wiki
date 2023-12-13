@@ -13,6 +13,8 @@ Finally, we will give direction as to how the user can make use of our solution 
 
 ## Questions
 
+[What params do I need to run the pipeline?](https://github.com/utia-gc/ngs/wiki/Required-params)
+
 [How do I run a step of the pipeline with the command line arguments that I want to use?](https://github.com/utia-gc/ngs/wiki/Arguments-to-processes)
 
 ## Problems with code and docs
